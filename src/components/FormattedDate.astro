@@ -1,17 +1,11 @@
 ---
-interface Props {
-	date: Date;
-}
-
+// Simple date formatter component used by LayoutPost.astro
 const { date } = Astro.props;
+function formatDate(d) {
+  if (!d) return '';
+  const parsed = typeof d === 'string' ? new Date(d) : d;
+  if (Number.isNaN(parsed.getTime())) return String(d);
+  return new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric' }).format(parsed);
+}
 ---
-
-<time datetime={date.toISOString()}>
-	{
-		date.toLocaleDateString('en-us', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
-		})
-	}
-</time>
+<span>{formatDate(date)}</span>

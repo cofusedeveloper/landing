@@ -1,0 +1,13 @@
+---
+// Simple coming soon card used by the sidebar modal
+const { title = 'Coming Soon', description = 'We are working on this feature. Stay tuned!' } = Astro.props;
+---
+
+<div class="bg-card rounded-2xl p-6 shadow-lg border border-border/50 max-w-xs">
+  <h4 class="text-lg font-bold mb-2">{title}</h4>
+  <p class="text-sm text-muted-foreground mb-4">{description}</p>
+  <div class="flex gap-2">
+    <a href="/signup" class="px-3 py-2 bg-primary text-white rounded-md text-sm">Join Waitlist</a>
+    <a href="/" class="px-3 py-2 border rounded-md text-sm">Dismiss</a>
+  </div>
+</div>
